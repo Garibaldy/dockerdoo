@@ -68,7 +68,8 @@ else
     if [ "$PIP_AUTO_INSTALL" -eq "1" ]; then
         find $ODOO_EXTRA_ADDONS -name 'requirements.txt' -exec pip3 install --progress-bar off --user -r {} \;
         if [ -f /resources/requirements-ecf.txt ]; then
-            pip3 install --progress-bar off --user -r /resources/requirements-ecf.txt
+            # signxml 5.3+ declares cryptography>=45; DGII signing needs 42 (SECT163K1).
+            pip3 install --progress-bar off --user --no-deps signxml==5.3.0 xmlsig dicttoxml
             pip3 install --progress-bar off --user 'cryptography==42.0.8' --force-reinstall --no-deps
         fi
     fi
